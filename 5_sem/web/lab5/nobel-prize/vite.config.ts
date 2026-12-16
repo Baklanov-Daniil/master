@@ -17,6 +17,8 @@ export default defineConfig({
         display: 'standalone'
       },
       workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+        
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\.nobelprize\.org\/.*/i,
@@ -25,10 +27,7 @@ export default defineConfig({
               cacheName: 'nobel-api-cache',
               expiration: {
                 maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 7
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
+                maxAgeSeconds: 604800
               }
             }
           }
