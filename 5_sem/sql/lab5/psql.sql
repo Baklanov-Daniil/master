@@ -1,5 +1,5 @@
 cd "C:\Program Files\PostgreSQL\18\bin"
-psql -U postgres -d sql_lab05_baklanov
+psql -U postgres -d sql_lab5
 
 CALL legacy.sync_from_source();
 \watch 5
