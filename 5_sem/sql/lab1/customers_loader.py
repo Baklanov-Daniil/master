@@ -1,14 +1,15 @@
 import pandas as pd
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 
-file_path = 'customers.xlsx'
-df = pd.read_excel(file_path)
+engine = create_engine('postgresql://postgres:ПАРОЛЬ@localhost:5432/sql_lab1')
 
+df = pd.read_excel('customers.xlsx')
+df = df.where(pd.notnull(df), None)
 
-engine = create_engine('postgresql://postgres:12345@localhost:5432/sql_lab01_baklanov')
-table_name = 'customers_temp'
-df.to_sql(table_name, engine, if_exists='replace', index=False)
-print('Данные успешно загружены!')
+with engine.connect() as conn:
+    conn.execute(text("TRUNCATE TABLE customers_staging"))
+    conn.commit()
+    df.to_sql('customers_staging', engine, if_exists='append', index=False)
+    conn.commit()
 
-
-
+print("✅ customers_staging загружен")
